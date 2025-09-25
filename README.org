@@ -1,0 +1,51 @@
+#+TITLE: ghnntp
+
+View pull requests in Emacs GNUS!
+Uses the =gh= CLI and a custom golang server to turn Github PR events into articles leveraging the =nntp= protocol for news that GNUS supports.
+
+* Installation
+
+Requires golang installed on your machine
+
+1. install =gh= cli (=brew install gh= or download from [[https://cli.github.com/][official page]])
+2. auth with it against Github or Github Enterprise
+   =gh auth login= OR =gh auth login --hostname [github.private.net]=
+   (see [[https://cli.github.com/manual/gh_auth_login][doc]])
+3. Clone this repo
+4. =make install=
+5. Evaluate the [[file:ghnntp.el][ghnntp.el file]] in emacs
+   For example by adding it to your load path or via
+   #+begin_src emacs-lisp
+     (load "ghnntp.el")
+   #+end_src
+6. Set the list of repos you care about to watch
+   For example:
+   #+begin_src emacs-lisp
+     (setq ghnntp-repo-list '("abrochard/ghnntp"))
+   #+end_src
+
+* Usage
+
+First start the ghnntp server via =M-x ghnntp-start-server=
+
+- =M-x gnus= to invoke and see all subscribed PRs
+- =A A= to see all PRs
+- =u= subscribe to a PR
+- =g= to view content
+- =n/p= to natigate
+- =L=  to view subscribed PRs even if no new events
+- =l= to view subscribed PRs with unread events
+- =c= mark all events in a PR as read
+- =M-u= mark event as unread
+- =S k= to kill group (idk what that does yet)
+- =q= to quit
+
+[[https://www.gnu.org/software/emacs/refcards/pdf/gnus-refcard.pdf][GNUS reference card]]
+
+* Debugging
+- The =ghnntp= server probably crashed. Pop over to the =*ghnntp-server*= buffer to get a stack trace
+- PR data is persisted on disk at =~/.emacs.d/ghnntp/store.json=
+- Subscriptions are stored at =~/.newsrc=
+
+* TODO
+- configure how long until a non-OPEN PR gets cleaned up
